@@ -3,358 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World — Zamonaviy Sayt</title>
+  <title>Hello World — Next-Gen Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --bg-grad: radial-gradient(circle at 20% 20%, #1d2b64 0%, transparent 45%),
-                 radial-gradient(circle at 80% 80%, #4b134f 0%, transparent 45%),
-                 linear-gradient(135deg, #070b14 0%, #0f172a 100%);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --glass: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --accent: linear-gradient(135deg, #38bdf8, #818cf8, #e879f9);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --bg: #030712;
+      --card-bg: rgba(17, 24, 39, 0.55);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --glow-1: #6366f1;
+      --glow-2: #ec4899;
+      --glow-3: #06b6d4;
+      --gradient-text: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #f472b6 100%);
     }
 
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-grad: radial-gradient(circle at 20% 20%, #bae6fd 0%, transparent 45%),
-                 radial-gradient(circle at 80% 80%, #fbcfe8 0%, transparent 45%),
-                 linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --card-border: rgba(0, 0, 0, 0.08);
       --text: #0f172a;
-      --muted: #475569;
-      --glass: rgba(255, 255, 255, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.8);
-      --shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --text-muted: #64748b;
+      --glow-1: #38bdf8;
+      --glow-2: #f43f5e;
+      --glow-3: #10b981;
+      --gradient-text: linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #db2777 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
-      background-image: var(--bg-grad);
       color: var(--text);
-      overflow-x: hidden;
-      transition: background 0.5s ease, color 0.4s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      overflow-x: hidden;
+      padding: 2rem 1.25rem;
+      position: relative;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
-    .orb {
+    /* Ambient Spotlight Background */
+    .mesh-glow {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.45;
-      z-index: 0;
+      inset: 0;
+      overflow: hidden;
       pointer-events: none;
-      animation: float 10s ease-in-out infinite alternate;
+      z-index: 0;
     }
-    .orb-1 { width: 320px; height: 320px; background: #38bdf8; top: -60px; left: -60px; }
-    .orb-2 { width: 360px; height: 360px; background: #c084fc; bottom: -80px; right: -80px; animation-delay: -5s; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      animation: drift 14s infinite alternate ease-in-out;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--glow-1); top: -150px; left: -100px; }
+    .orb-2 { width: 450px; height: 450px; background: var(--glow-2); bottom: -120px; right: -80px; animation-delay: -6s; }
+    .orb-3 { width: 350px; height: 350px; background: var(--glow-3); top: 40%; left: 60%; animation-delay: -10s; }
 
-    @keyframes float {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(30px, 40px) scale(1.12); }
+    @keyframes drift {
+      from { transform: translate(0, 0) rotate(0deg) scale(1); }
+      to { transform: translate(60px, 80px) rotate(45deg) scale(1.15); }
     }
 
-    header {
+    .cursor-spotlight {
       position: fixed;
-      top: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1040px, calc(100% - 2rem));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 1.25rem;
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 999px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+
+    /* Navbar Glass */
+    nav {
+      position: fixed;
+      top: 1.5rem;
       z-index: 10;
-      box-shadow: var(--shadow);
-    }
-
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      width: min(840px, calc(100% - 2.5rem));
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      padding: 0.75rem 1.4rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
     }
-
-    .dot {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .pulse-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px #38bdf8;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2s infinite;
     }
-
-    .theme-btn {
-      border: 1px solid var(--glass-border);
-      background: var(--glass);
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
       color: var(--text);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
       font-weight: 600;
-      transition: transform 0.2s ease, background 0.3s ease;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
     }
-    .theme-btn:hover { transform: scale(1.05); }
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
 
+    /* Main Container */
     main {
       position: relative;
       z-index: 2;
-      width: min(1040px, 100%);
-      margin-top: 4.5rem;
+      width: min(900px, 100%);
+      margin-top: 5rem;
       text-align: center;
-      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.4rem 1rem;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
     }
 
     h1 {
-      font-size: clamp(3rem, 9vw, 6.2rem);
+      font-size: clamp(3.2rem, 9.5vw, 6.5rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      background: var(--accent);
-      background-size: 200% auto;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      background: var(--gradient-text);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmer 5s linear infinite;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      user-select: none;
+      filter: drop-shadow(0 15px 25px rgba(99, 102, 241, 0.25));
     }
 
-    @keyframes shimmer {
-      to { background-position: 200% center; }
-    }
-
-    .subtitle {
+    .description {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
       max-width: 600px;
-      margin: 0 auto 2rem;
-      color: var(--muted);
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      margin: 0 auto 2.2rem;
       line-height: 1.6;
     }
 
+    /* Actions */
     .actions {
       display: flex;
-      gap: 1rem;
       justify-content: center;
+      gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
     }
-
-    .btn-primary {
-      position: relative;
-      overflow: hidden;
-      border: none;
-      padding: 0.9rem 1.8rem;
-      border-radius: 14px;
-      font-size: 1rem;
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: #fff;
-      background: var(--accent);
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(99, 102, 241, 0.5);
-    }
-
-    .btn-glass {
-      border: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      color: var(--text);
       padding: 0.9rem 1.8rem;
       border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .btn-glass:hover { transform: translateY(-3px); }
+    .btn-magic {
+      background: linear-gradient(135deg, #6366f1, #d946ef);
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+    .btn-magic:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(217, 70, 239, 0.45);
+    }
+    .btn-magic:active { transform: translateY(0) scale(0.98); }
 
+    .btn-code {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      backdrop-filter: blur(15px);
+    }
+    .btn-code:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+    }
+
+    /* Terminal Glass Card */
+    .terminal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      padding: 1.5rem;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 3rem;
+      transition: transform 0.3s ease;
+    }
+    .terminal-card:hover { transform: translateY(-4px); }
+    .term-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .dot-btn { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+    .term-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+    .code-line { font-size: 0.92rem; line-height: 1.7; word-break: break-all; }
+    .kw { color: #f472b6; font-weight: 700; }
+    .fn { color: #60a5fa; }
+    .str { color: #34d399; }
+
+    /* Features Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1.25rem;
     }
-
     .card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 22px;
-      padding: 1.75rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      border-radius: 18px;
+      padding: 1.6rem;
       text-align: left;
-      box-shadow: var(--shadow);
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
     .card:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(129, 140, 248, 0.6);
+      transform: translateY(-6px);
+      border-color: rgba(99, 102, 241, 0.4);
     }
     .card-icon {
       font-size: 1.75rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
       display: inline-block;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      font-weight: 800;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
 
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      padding: 0.75rem 1.4rem;
+      bottom: 2rem;
+      background: rgba(17, 24, 39, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 0.8rem 1.6rem;
       border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 600;
       opacity: 0;
-      transition: all 0.35s ease;
-      z-index: 20;
+      transform: translateY(20px) scale(0.9);
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
 
     .particle {
       position: fixed;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 30;
+      z-index: 50;
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
+  <div class="mesh-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="cursor-spotlight" id="spotlight"></div>
 
-  <header>
-    <div class="brand"><span class="dot"></span> HelloWorld</div>
-    <button class="theme-btn" id="themeToggle" aria-label="Mavzuni almashtirish">☀️ Yorug‘</button>
-  </header>
+  <nav>
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span>SuperHello</span>
+    </div>
+    <button class="theme-toggle" id="themeBtn" aria-label="Mavzu almashtirish">
+      <span id="themeIcon">☀️</span> <span id="themeText">Yorug‘</span>
+    </button>
+  </nav>
 
   <main>
-    <span class="badge">✨ Zamonaviy UI/UX & Glassmorphism</span>
-    <h1 id="heroTitle">Hello World</h1>
-    <p class="subtitle">
-      Silliq animatsiyalar, shisha effektli kartochkalar va yorqin gradientlar bilan yaratilgan zamonaviy veb-tajriba.
+    <div class="hero-badge">
+      <span>🚀</span> Yangi Avlod Veb Dizayni
+    </div>
+
+    <h1 id="headline">Hello World</h1>
+
+    <p class="description">
+      Zamonaviy glassmorphism, jo'shqin mesh gradientlar va silliq interaktiv animatsiyalar bilan boyitilgan estetik sahifa.
     </p>
 
     <div class="actions">
-      <button class="btn-primary" id="sparkBtn">Salomlashish ✨</button>
-      <button class="btn-glass" id="copyBtn">Matnni nusxalash</button>
+      <button class="btn btn-magic" id="changeBtn">
+        <span>✨</span> Salomni o‘zgartirish
+      </button>
+      <button class="btn btn-code" id="copyBtn">
+        <span>📋</span> Nusxalash
+      </button>
     </div>
 
-    <section class="grid">
+    <div class="terminal-card">
+      <div class="term-header">
+        <span class="dot-btn dot-red"></span>
+        <span class="dot-btn dot-yellow"></span>
+        <span class="dot-btn dot-green"></span>
+        <span class="term-title">main.js</span>
+      </div>
+      <div class="code-line">
+        <span class="kw">const</span> <span class="fn">greeting</span> = <span class="str" id="codeGreeting">"Hello, World!"</span>;
+      </div>
+      <div class="code-line">
+        <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`✨ ${greeting} 🚀`</span>);
+      </div>
+    </div>
+
+    <div class="grid">
       <article class="card">
-        <span class="card-icon">🎨</span>
-        <h3>Gradient & Glass</h3>
-        <p>Yumshoq shaffof qatlamlar va dinamik yorug‘lik bilan boyitilgan interfeys.</p>
+        <span class="card-icon">💎</span>
+        <h3>Glassmorphism 2.0</h3>
+        <p>Ko'p qatlamli blur, nozik chegaralar va dinamik yorug'lik akslantiruvchi premium estetika.</p>
       </article>
       <article class="card">
         <span class="card-icon">⚡</span>
-        <h3>Silliq Animatsiya</h3>
-        <p>Har bir element tabiiy va tezkor CSS o‘tishlari bilan harakatlanadi.</p>
+        <h3>Tezkor & Yengil</h3>
+        <p>Hech qanday og'ir kutubxonalarsiz, sof CSS va minimal JavaScript yordamida yuqori unumdorlik.</p>
       </article>
       <article class="card">
-        <span class="card-icon">📱</span>
-        <h3>To‘liq Responsiv</h3>
-        <p>Telefon, planshet va katta ekranlarda mukammal ko‘rinish va qulaylik.</p>
+        <span class="card-icon">🔮</span>
+        <h3>Dinamik Interaktivlik</h3>
+        <p>Kursor harakatiga ergashuvchi spotlight va har bir tugmada konfetti zarrachalar.</p>
       </article>
-    </section>
+    </div>
   </main>
 
-  <div class="toast" id="toast">Salom, Dunyo! 🚀</div>
+  <div class="toast" id="toast">Nusxalandi! 🚀</div>
 
   <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const toast = document.getElementById('toast');
-    const sparkBtn = document.getElementById('sparkBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const heroTitle = document.getElementById('heroTitle');
+    const languages = [
+      { text: "Hello World", lang: "Inglizcha" },
+      { text: "Salom Dunyo", lang: "O‘zbekcha" },
+      { text: "Bonjour le Monde", lang: "Fransuzcha" },
+      { text: "Hola Mundo", lang: "Ispancha" },
+      { text: "Ciao Mondo", lang: "Italyancha" },
+      { text: "Hallo Welt", lang: "Nemischa" },
+      { text: "Kon'nichiwa Sekai", lang: "Yaponcha" }
+    ];
 
-    const greetings = ['Hello World', 'Salom Dunyo', 'Bonjour Monde', 'Hola Mundo'];
-    let idx = 0;
+    let currentIdx = 0;
+    const headline = document.getElementById('headline');
+    const codeGreeting = document.getElementById('codeGreeting');
+    const changeBtn = document.getElementById('changeBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const toast = document.getElementById('toast');
+    const spotlight = document.getElementById('spotlight');
+
+    // Mouse Spotlight
+    window.addEventListener('pointermove', (e) => {
+      spotlight.style.left = `${e.clientX}px`;
+      spotlight.style.top = `${e.clientY}px`;
+    });
+
+    // Sound effect (Web Audio API synth)
+    function playPop() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (err) {}
+    }
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
-      clearTimeout(toast.timer);
-      toast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
-    themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      themeToggle.textContent = next === 'dark' ? '☀️ Yorug‘' : '🌙 Qorong‘u';
-    });
-
-    sparkBtn.addEventListener('click', (e) => {
-      idx = (idx + 1) % greetings.length;
-      heroTitle.textContent = greetings[idx];
-      showToast(`${greetings[idx]}! ✨`);
-      const rect = e.target.getBoundingClientRect();
-      const colors = ['#38bdf8', '#818cf8', '#e879f9', '#34d399'];
-      for (let i = 0; i < 18; i++) {
+    // Particle burst
+    function burstParticles(x, y) {
+      const colors = ['#6366f1', '#ec4899', '#38bdf8', '#34d399', '#f59e0b'];
+      for (let i = 0; i < 24; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
-        p.style.background = colors[i % colors.length];
-        p.style.left = rect.left + rect.width / 2 + 'px';
-        p.style.top = rect.top + rect.height / 2 + 'px';
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
         document.body.appendChild(p);
-        const angle = (Math.PI * 2 * i) / 18;
-        const dist = 50 + Math.random() * 60;
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 50 + Math.random() * 80;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+
         p.animate([
-          { transform: 'translate(0,0) scale(1)', opacity: 1 },
-          { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0)`, opacity: 0 }
-        ], { duration: 650, easing: 'ease-out' }).onfinish = () => p.remove();
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+        ], {
+          duration: 650,
+          easing: 'cubic-bezier(0, .9, .57, 1)'
+        }).onfinish = () => p.remove();
+      }
+    }
+
+    // Change greeting
+    changeBtn.addEventListener('click', (e) => {
+      playPop();
+      currentIdx = (currentIdx + 1) % languages.length;
+      const item = languages[currentIdx];
+      headline.textContent = item.text;
+      codeGreeting.textContent = `"${item.text}!"`;
+      const rect = changeBtn.getBoundingClientRect();
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      showToast(`${item.lang}: ${item.text} ✨`);
+    });
+
+    // Copy action
+    copyBtn.addEventListener('click', async () => {
+      playPop();
+      try {
+        await navigator.clipboard.writeText(headline.textContent);
+        showToast(`"${headline.textContent}" nusxa olindi! 📋`);
+      } catch (e) {
+        showToast('Nusxa olib bo‘lmadi');
       }
     });
 
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(heroTitle.textContent);
-        showToast(`"${heroTitle.textContent}" nusxalandi 📋`);
-      } catch {
-        showToast('Nusxalab bo‘lmadi');
-      }
+    // Theme Toggle
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      const targetTheme = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', targetTheme);
+      themeIcon.textContent = targetTheme === 'dark' ? '☀️' : '🌙';
+      themeText.textContent = targetTheme === 'dark' ? 'Yorug‘' : 'Qorong‘u';
+      playPop();
     });
   </script>
 </body>
